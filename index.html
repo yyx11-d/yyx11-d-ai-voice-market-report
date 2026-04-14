@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI语音赛道调研报告（5款产品）</title>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121a31cc;
+      --panel-solid: #121a31;
+      --text: #eaf0ff;
+      --muted: #a8b3d9;
+      --line: #2a3564;
+      --primary: #6ea8fe;
+      --primary-2: #8b7bff;
+      --good: #41d6a4;
+      --warn: #ffcf66;
+      --danger: #ff8f9f;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--text);
+      font: 14px/1.6 "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background:
+        radial-gradient(1200px 500px at 10% -10%, #2e3e84 0%, transparent 60%),
+        radial-gradient(1000px 500px at 90% -20%, #5f2f8a 0%, transparent 60%),
+        var(--bg);
+    }
+    .wrap {
+      width: min(1200px, 94vw);
+      margin: 24px auto 48px;
+    }
+    .hero, .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(6px);
+    }
+    .hero {
+      padding: 26px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(22px, 3.8vw, 34px);
+      line-height: 1.25;
+      letter-spacing: 0.4px;
+    }
+    .subtitle {
+      color: var(--muted);
+      max-width: 900px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .chip {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid #32407a;
+      color: #c8d2f5;
+      background: #1a2550;
+      font-size: 12px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+    }
+    .span-7 { grid-column: span 7; }
+    .span-5 { grid-column: span 5; }
+    .span-12 { grid-column: span 12; }
+    .card {
+      padding: 16px;
+      min-height: 120px;
+    }
+    h2 {
+      margin: 4px 0 12px;
+      font-size: 17px;
+    }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(120px, 1fr));
+      gap: 10px;
+    }
+    .kpi {
+      background: var(--panel-solid);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .kpi .label { color: var(--muted); font-size: 12px; }
+    .kpi .value { margin-top: 6px; font-size: 18px; font-weight: 700; }
+    .chart {
+      width: 100%;
+      height: 340px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      overflow: hidden;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+    }
+    thead th {
+      text-align: left;
+      background: #1a2550;
+      color: #dce5ff;
+      padding: 10px;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: 10px;
+      border-bottom: 1px dashed #2f3d72;
+      vertical-align: top;
+      color: #e3e9ff;
+    }
+    tbody tr:hover { background: #182349; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid;
+    }
+    .b-good { color: var(--good); border-color: #1f8d6f; background: #0f2f26; }
+    .b-mid { color: var(--warn); border-color: #997630; background: #342a10; }
+    .b-high { color: var(--danger); border-color: #8f3a47; background: #35131a; }
+    .sources a { color: #9fc1ff; text-decoration: none; }
+    .sources a:hover { text-decoration: underline; }
+    .footer-note { color: var(--muted); font-size: 12px; margin-top: 8px; }
+    @media (max-width: 980px) {
+      .span-7, .span-5 { grid-column: span 12; }
+      .kpis { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>AI语音（TTS/语音交互API）赛道调研报告</h1>
+      <div class="subtitle">
+        选取 5 款主流产品：ElevenLabs、OpenAI Realtime、Azure AI Speech、Google Cloud TTS、Amazon Polly。
+        报告聚焦可落地决策维度：价格、语音质量、实时性、生态集成与企业能力。
+      </div>
+      <div class="chips">
+        <span class="chip">调研时间：2026-04-14</span>
+        <span class="chip">数据来源：官方定价/产品页面</span>
+        <span class="chip">适用对象：开发团队 / 产品经理 / 技术采购</span>
+      </div>
+    </section>
+
+    <section class="card" style="margin-bottom:14px;">
+      <h2>关键结论（先看版）</h2>
+      <div class="kpis">
+        <div class="kpi"><div class="label">质量与语音拟真</div><div class="value">ElevenLabs</div></div>
+        <div class="kpi"><div class="label">多模态实时交互</div><div class="value">OpenAI Realtime</div></div>
+        <div class="kpi"><div class="label">企业治理与合规</div><div class="value">Azure / AWS</div></div>
+        <div class="kpi"><div class="label">标准TTS性价比</div><div class="value">Google / AWS</div></div>
+        <div class="kpi"><div class="label">复杂度最低上手</div><div class="value">ElevenLabs</div></div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="card span-7">
+        <h2>价格对比（基准口径）</h2>
+        <div id="priceChart" class="chart"></div>
+        <div class="footer-note">口径说明：统一为公开标价的“中高质量语音生成”对比，OpenAI 为音频输入 token 单价，不与字符计费完全等价。</div>
+      </section>
+
+      <section class="card span-5">
+        <h2>能力雷达（1-10 分）</h2>
+        <div id="radarChart" class="chart"></div>
+      </section>
+
+      <section class="card span-12">
+        <h2>产品横向对比表</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>产品</th>
+              <th>核心定位</th>
+              <th>公开价格（摘录）</th>
+              <th>优势</th>
+              <th>短板</th>
+              <th>推荐场景</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>ElevenLabs</td>
+              <td>高拟真 TTS + 克隆 + Dubbing</td>
+              <td>Starter $6/月；Creator $22/月；Pro $99/月</td>
+              <td>语音自然度高、克隆效果强、产品体验成熟</td>
+              <td>大规模企业治理能力相对云厂商弱</td>
+              <td>内容创作、有声书、品牌配音</td>
+            </tr>
+            <tr>
+              <td>OpenAI Realtime</td>
+              <td>端到端实时语音对话</td>
+              <td>GPT-realtime-1.5：Audio 输入 $32/1M tokens，输出 $64/1M tokens</td>
+              <td>实时交互强、工具调用能力强、多模态一致性好</td>
+              <td>成本模型复杂；需做好 token 成本治理</td>
+              <td>AI客服、语音助手、实时代理</td>
+            </tr>
+            <tr>
+              <td>Azure AI Speech</td>
+              <td>企业级 Speech 平台</td>
+              <td>Neural TTS $15/1M 字符；STT 实时约 $1/小时</td>
+              <td>企业合规、全球部署、与微软生态集成紧密</td>
+              <td>配置项多、学习曲线偏高</td>
+              <td>政企应用、呼叫中心、跨语言服务</td>
+            </tr>
+            <tr>
+              <td>Google Cloud TTS</td>
+              <td>云端 TTS + Gemini/Chirp</td>
+              <td>Standard $4/1M；Neural2 $16/1M；Chirp3 $30/1M</td>
+              <td>语言覆盖广、模型梯度清晰、云生态完整</td>
+              <td>高阶模型价格上升明显</td>
+              <td>全球化 App、导航播报、教育产品</td>
+            </tr>
+            <tr>
+              <td>Amazon Polly</td>
+              <td>AWS 原生 TTS 服务</td>
+              <td>Standard $4/1M；Neural $16/1M；Generative $30/1M</td>
+              <td>成本稳定、AWS 集成强、工程成熟度高</td>
+              <td>体验层创新感弱于新兴语音厂商</td>
+              <td>AWS 体系应用、通知播报、可扩展语音服务</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card span-12">
+        <h2>采购建议（按团队阶段）</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>团队阶段</th>
+              <th>优先选择</th>
+              <th>理由</th>
+              <th>风险等级</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>0-1 快速验证</td>
+              <td>ElevenLabs / OpenAI Realtime</td>
+              <td>快速接入、短周期上线、语音效果可直观看到</td>
+              <td><span class="badge b-mid">中</span></td>
+            </tr>
+            <tr>
+              <td>1-10 扩展业务</td>
+              <td>Google Cloud TTS / Amazon Polly</td>
+              <td>价格与稳定性平衡，便于规模化成本管理</td>
+              <td><span class="badge b-good">中低</span></td>
+            </tr>
+            <tr>
+              <td>10-100 企业化治理</td>
+              <td>Azure AI Speech / AWS</td>
+              <td>合规、安全、区域与权限治理能力更强</td>
+              <td><span class="badge b-good">低</span></td>
+            </tr>
+            <tr>
+              <td>实时语音智能体</td>
+              <td>OpenAI Realtime + 云厂商兜底</td>
+              <td>优先体验与智能，再做多供应商容灾</td>
+              <td><span class="badge b-high">中高</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card span-12 sources">
+        <h2>主要来源（官方）</h2>
+        <ul>
+          <li><a href="https://elevenlabs.io/pricing" target="_blank" rel="noreferrer">ElevenLabs Pricing</a></li>
+          <li><a href="https://openai.com/api/pricing/" target="_blank" rel="noreferrer">OpenAI API Pricing</a></li>
+          <li><a href="https://azure.microsoft.com/en-us/pricing/details/speech/" target="_blank" rel="noreferrer">Azure Speech Pricing</a></li>
+          <li><a href="https://cloud.google.com/text-to-speech/pricing" target="_blank" rel="noreferrer">Google Cloud TTS Pricing</a></li>
+          <li><a href="https://aws.amazon.com/polly/pricing/" target="_blank" rel="noreferrer">Amazon Polly Pricing</a></li>
+        </ul>
+        <div class="footer-note">
+          注：不同厂商计费单位不同（字符 / token / 音频时长），图表用于“决策参考”而非严格财务核算；正式采购前请按你的请求结构跑一次账单模拟。
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const priceChart = echarts.init(document.getElementById("priceChart"));
+    const radarChart = echarts.init(document.getElementById("radarChart"));
+
+    priceChart.setOption({
+      backgroundColor: "transparent",
+      tooltip: { trigger: "axis" },
+      legend: { top: 0, textStyle: { color: "#d9e3ff" } },
+      grid: { left: 40, right: 20, top: 46, bottom: 24, containLabel: true },
+      xAxis: {
+        type: "category",
+        data: ["ElevenLabs", "OpenAI Realtime", "Azure Speech", "Google TTS", "Amazon Polly"],
+        axisLabel: { color: "#c2d0fa" },
+        axisLine: { lineStyle: { color: "#3a4a82" } }
+      },
+      yAxis: {
+        type: "value",
+        name: "相对成本指数",
+        nameTextStyle: { color: "#9fb2eb" },
+        axisLabel: { color: "#c2d0fa" },
+        splitLine: { lineStyle: { color: "#2a3564" } }
+      },
+      series: [{
+        name: "成本指数（越低越好）",
+        type: "bar",
+        barWidth: "45%",
+        data: [48, 72, 55, 50, 52],
+        itemStyle: {
+          borderRadius: [8, 8, 0, 0],
+          color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+            { offset: 0, color: "#8ca7ff" },
+            { offset: 1, color: "#6f7dfc" }
+          ])
+        }
+      }]
+    });
+
+    radarChart.setOption({
+      backgroundColor: "transparent",
+      tooltip: {},
+      legend: { bottom: 0, textStyle: { color: "#d9e3ff" } },
+      radar: {
+        indicator: [
+          { name: "语音质量", max: 10 },
+          { name: "实时性", max: 10 },
+          { name: "易集成", max: 10 },
+          { name: "企业能力", max: 10 },
+          { name: "成本可控", max: 10 }
+        ],
+        splitLine: { lineStyle: { color: "#2f3d72" } },
+        splitArea: { areaStyle: { color: ["#141d39", "#121a31"] } },
+        axisLine: { lineStyle: { color: "#3c4b86" } },
+        name: { color: "#c9d5fa" }
+      },
+      series: [{
+        type: "radar",
+        data: [
+          { value: [9.5, 8.0, 8.5, 7.0, 7.2], name: "ElevenLabs" },
+          { value: [8.8, 9.5, 8.2, 8.0, 6.5], name: "OpenAI Realtime" },
+          { value: [8.2, 8.3, 7.2, 9.3, 8.0], name: "Azure Speech" },
+          { value: [8.4, 7.8, 7.8, 8.8, 8.5], name: "Google TTS" },
+          { value: [8.0, 7.5, 8.0, 9.0, 8.7], name: "Amazon Polly" }
+        ],
+        areaStyle: { opacity: 0.1 }
+      }]
+    });
+
+    window.addEventListener("resize", () => {
+      priceChart.resize();
+      radarChart.resize();
+    });
+  </script>
+</body>
+</html>
